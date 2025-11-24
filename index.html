@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stammbaum - Genealogy App</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="src/styles/variables.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/layout.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+</head>
+
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="sidebar-logo-icon">S</div>
+          <div class="sidebar-logo-text">Stammbaum</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-item active" data-view="dashboard">
+          <span class="nav-item-icon">🏠</span>
+          <span>Dashboard</span>
+        </div>
+        <div class="nav-item" data-view="people">
+          <span class="nav-item-icon">👥</span>
+          <span>People</span>
+        </div>
+        <div class="nav-item" data-view="tree">
+          <span class="nav-item-icon">🌳</span>
+          <span>Family Tree</span>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <h1 class="toolbar-title" id="toolbar-title">Dashboard</h1>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn btn-secondary btn-sm" id="theme-toggle-btn" title="Toggle Theme">
+            <span id="theme-icon">🌙</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" id="load-demo-btn">
+            <span>📥</span>
+            <span>Load Demo</span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="add-person-btn">
+            <span>➕</span>
+            <span>Add Person</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Content Area -->
+      <div class="content" id="content">
+        <!-- Dynamic content will be loaded here -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modal-container"></div>
+
+  <!-- Scripts - Load in order -->
+  <script src="src/data/models.js"></script>
+  <script src="src/data/storage.js"></script>
+  <script src="src/data/demo-data.js"></script>
+  <script src="src/utils/helpers.js"></script>
+  <script src="src/utils/tree-layout.js"></script>
+  <script src="src/components/modal.js"></script>
+  <script src="src/components/person-form.js"></script>
+  <script src="src/views/dashboard.js"></script>
+  <script src="src/views/people-list.js"></script>
+  <script src="src/views/person-detail.js"></script>
+  <script src="src/views/tree-view.js"></script>
+  <script src="src/app.js"></script>
+</body>
+
+</html>
